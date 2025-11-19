@@ -1,0 +1,62 @@
+.login-container {
+ 
+  height: 100vh;
+  background: linear-gradient(135deg, #5793d3, #371869);
+}
+
+.login-card {
+  width: 380px;
+  background: #fff;
+  border-radius: 18px;
+  animation: fadeIn 0.5s ease-in-out;
+}
+
+.title {
+  font-weight: 700;
+  color: #333;
+}
+
+.input-modern {
+  border-radius: 10px;
+  height: 45px;
+  border: 1px solid #ced4da;
+  transition: 0.3s;
+}
+
+.input-modern:focus {
+  border-color: #6f42c1;
+  box-shadow: 0 0 6px rgba(111, 66, 193, 0.4);
+}
+
+.btn-modern {
+  height: 45px;
+  border-radius: 10px;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+.btn-modern:hover {
+  transform: scale(1.03);
+}
+
+.small-text {
+  font-size: 0.85rem;
+  color: #666;
+}
+
+.link-register {
+  margin-left: 5px;
+  color: #6f42c1;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.link-register:hover {
+  text-decoration: underline;
+}
+
+/* animation */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}

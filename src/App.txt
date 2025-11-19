@@ -1,0 +1,76 @@
+import React, { useState } from "react";
+import "./bootstrap/css/bootstrap.min.css";
+import "./Login.css";
+
+const Login = () => {
+  const [email, setEmail] = useState("");
+  const [selectdate, setSelectdate] = useState("");
+  const [istrue , setIstrue] = useState(false)
+  const [istrueD , setIstrueD] = useState(false)
+ const fixeDate = new Date("2023-05-15")
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    if (email === "pipiso" && selectdate === fixeDate.toISOString().split("T")[0]) {
+      alert("Connexion réussie !");
+    } else if (email !== "pipiso"){
+      setIstrue(true);
+    } 
+     else if (selectdate !== fixeDate.toISOString().split("T")[0]){
+      setIstrueD(true);
+    }
+  };
+
+  return (
+    <div className="login-container d-flex justify-content-center align-items-center">
+      <div className="login-card p-4 shadow-lg">
+
+        <h3 className="text-center mb-4 title">Salama Tompoko👋</h3>
+
+        <form onSubmit={handleSubmit}>
+          <div className="mb-3">
+            <label className="form-label">Username</label>
+            <input
+              type="text"
+              className="form-control input-modern"
+              placeholder="ex: bogosy"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+        {istrue && (
+          <div className="alert alert-danger" role="alert" style={{backgroundColor : "white"}}>
+            essaye un peu le surnom qu'il vous donne
+          </div>
+        )}         
+        <div className="mb-3">
+            <label className="form-label">date</label>
+            <input
+              type="date"
+              className="form-control input-modern"
+             
+              value={selectdate}
+              onChange={(e) => setSelectdate(e.target.value)}
+              required
+            />
+          </div>
+        {istrue && (
+          <div className="alert alert-danger" role="alert" style={{backgroundColor : "white"}}>
+            indice : la date ou tout a commencé
+          </div>
+        )}  
+          <button className="btn btn-primary w-100 btn-modern" type="submit">
+            Se connecter
+          </button>
+        </form>
+
+        <p className="text-center mt-3 small-text">
+          Vous n'avez pas de compte ?
+          <a href="/register" className="link-register">Créer un compte</a>
+        </p>
+      </div>
+    </div>
+  );
+};
+
+export default Login;
